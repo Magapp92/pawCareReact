@@ -13,7 +13,7 @@ const comentariosFalsos = [
     { _id: 'falso-5', texto: 'Nos mandó fotos todos los días, se nota que le encantan los animales.', usuario: 'Ana P.', servicio: 'Guardería de día' }
 ]
 
-/* Recibe el id del cuidador por props: carrusel con los comentarios de sus reservas */
+/* Recibe el id del cuidador por props: carrusel con las opiniones de sus reservas */
 export const Comentarios = ( { cuidadorId } ) => {
 
     const { VITE_EXPRESS } = import.meta.env
@@ -25,17 +25,15 @@ export const Comentarios = ( { cuidadorId } ) => {
     const getComentarios = async () => {
 
         try {
-            const data = await pedir(`${VITE_EXPRESS}/reservas/cuidador/${cuidadorId}`)
+            const data = await pedir(`${VITE_EXPRESS}/cuidadores/${cuidadorId}/opiniones`)
 
-            /* A los comentarios falsos les añadimos los reales de las reservas comentadas */
-            const comentariosReales = data
-                .filter( ({ comentario }) => comentario )
-                .map( ({ _id, comentario, usuario, tipoServicio }) => ({
-                    _id,
-                    texto: comentario,
-                    usuario: usuario.nombre,
-                    servicio: NOMBRES_SERVICIO[tipoServicio] || tipoServicio
-                }))
+            /* A los comentarios falsos les añadimos las opiniones reales que devuelve la API */
+            const comentariosReales = data.map( ({ _id, comentario, usuario, tipoServicio }) => ({
+                _id,
+                texto: comentario,
+                usuario: usuario.nombre,
+                servicio: NOMBRES_SERVICIO[tipoServicio] || tipoServicio
+            }))
 
             setComentarios([...comentariosFalsos, ...comentariosReales])
         } catch {
