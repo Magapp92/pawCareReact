@@ -21,7 +21,7 @@ export const Reservar = ({ cuidador }) => {
     const [ abierto, setAbierto ] = useState(null)
 
     /* Servicios que ofrece este cuidador: filtramos el catálogo fijo con sus servicios activos */
-    const servicios = CLAVES_SERVICIO.filter( clave => cuidador.servicios[clave] )
+    const servicios = CLAVES_SERVICIO.filter( clave => cuidador.servicios?.[clave] )
 
     const [ servicio, setServicio ] = useState(servicios[0])
 

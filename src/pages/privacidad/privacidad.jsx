@@ -18,6 +18,8 @@ export const Privacidad = () => {
             <p>
                 Si entras con Google, recibimos de tu cuenta de Google tu nombre, tu correo, tu foto
                 y un identificador que nos permite reconocerte la próxima vez. No recibimos tu contraseña.
+                El botón se carga desde los servidores de Google, así que Google recibe tu visita a la
+                página de acceso aunque no lo uses.
             </p>
             <p>
                 Al intentar entrar guardamos también tu dirección IP, solo para limitar los intentos
