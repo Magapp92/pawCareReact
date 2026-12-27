@@ -10,7 +10,7 @@ import "./perfil-usuario.css"
 export const PerfilUsuario = () => {
 
     const { VITE_EXPRESS } = import.meta.env
-    const { usuario } = useContext(AuthContext)
+    const { usuario, cerrarSesion } = useContext(AuthContext)
 
     const [ perfil, setPerfil ] = useState(null)
     const [ reservas, setReservas ] = useState([])
@@ -152,6 +152,14 @@ export const PerfilUsuario = () => {
         }
     }
 
+    /* Al cerrar la sesión, VerificacionRuta lleva al login, que muestra el mensaje.
+    Si falla, el error lo enseña BorrarCuenta junto a su botón */
+    const borrarCuenta = async () => {
+        await pedir(`${VITE_EXPRESS}/perfiles/${usuario._id}`, { method: 'DELETE' })
+
+        cerrarSesion('Tu cuenta y tus datos se han borrado')
+    }
+
     /* Si la API falla antes de tener el perfil mostramos el motivo en vez del Cargando */
     if (error && !perfil) {
         return <p className="AppLayout-error">{error}</p>
@@ -166,6 +174,10 @@ export const PerfilUsuario = () => {
         <main className="MiPerfil">
             <h1 className="MiPerfil-titulo">Mi perfil</h1>
             <p className="MiPerfil-subtitulo">Gestiona tu información personal, tus mascotas y tus reservas.</p>
+            {/* Sin mascotas no se puede reservar: lo decimos aquí, donde se añaden */}
+            { perfil.mascotas.length === 0 &&
+                <p className="MiPerfil-aviso">Para reservar, añade tu primera mascota. Completa también tu teléfono y tu dirección en Mis datos.</p>
+            }
             { error && <p className="AppLayout-error">{error}</p> }
             <div className="MiPerfil-grid">
                 <div className="MiPerfil-columna">
@@ -201,7 +213,9 @@ export const PerfilUsuario = () => {
                             </div>
                         </form>
                         : <div className="MiPerfil-datos">
-                                <img className="MiPerfil-avatar" src={perfil.avatarUrl} alt={perfil.nombre} />
+                                {/* Sin foto mostramos la imagen por defecto; las de Google se piden sin decir desde
+                                qué página, porque a veces las rechaza */}
+                                <img className="MiPerfil-avatar" src={perfil.avatarUrl || '/usuario-default.svg'} alt={perfil.nombre} referrerPolicy="no-referrer" />
                                 <div className="MiPerfil-textos">
                                     <p className="MiPerfil-nombre">{perfil.nombre}</p>
                                     <p>{perfil.telefono}</p>
@@ -261,7 +275,52 @@ export const PerfilUsuario = () => {
                     </div>
                 </section>
             </div>
+            {/* Las cuentas con contraseña son de prueba y no se borran */}
+            { usuario.google && <BorrarCuenta borrarCuenta={borrarCuenta} /> }
         </main>
+    )
+}
+
+/* No se puede deshacer, así que el primer botón solo enseña qué se borra y pide confirmarlo */
+const BorrarCuenta = ( { borrarCuenta } ) => {
+
+    const [ confirmando, setConfirmando ] = useState(false)
+    const [ borrando, setBorrando ] = useState(false)
+    const [ error, setError ] = useState('')
+
+    const borrar = async () => {
+        setError('')
+        setBorrando(true)
+
+        try {
+            await borrarCuenta()
+        } catch (fallo) {
+            setError( fallo.message )
+            setBorrando(false)
+        }
+    }
+
+    return (
+        <section className="MiPerfil-bloque MiPerfil-borrar">
+            <h2>Borrar mi cuenta</h2>
+            { confirmando
+            ? <>
+                <p>Se borrarán tu perfil, tus mascotas y todas tus reservas, también las confirmadas, con sus mensajes y opiniones. No se puede deshacer.</p>
+                { error && <p className="AppLayout-error" role="alert">{error}</p> }
+                <div className="MiPerfil-acciones">
+                    {/* El foco empieza en No borrar para que un Intro de más no borre nada */}
+                    <button className="MiPerfil-editar" type="button" autoFocus disabled={borrando} onClick={() => setConfirmando(false)}>No borrar</button>
+                    <button className="MiPerfil-cancelar" type="button" disabled={borrando} onClick={borrar}>{ borrando ? 'Borrando…' : 'Sí, borrar mi cuenta' }</button>
+                </div>
+              </>
+            : <>
+                <p>Borra tu cuenta de PawCare y todos tus datos. Tu cuenta de Google no cambia.</p>
+                <div className="MiPerfil-acciones">
+                    <button className="MiPerfil-cancelar" type="button" onClick={() => setConfirmando(true)}>Borrar mi cuenta</button>
+                </div>
+              </>
+            }
+        </section>
     )
 }
 

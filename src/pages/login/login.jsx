@@ -3,11 +3,12 @@ import { useRef, useState, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '@context/auth-context'
 import { pedir } from '@components/peticiones/peticiones'
+import { BotonGoogle } from '@components/boton-google/boton-google'
 import "./login.css"
 
 export const Login = () => {
     
-    const { iniciarSesion } = useContext( AuthContext )
+    const { iniciarSesion, aviso } = useContext( AuthContext )
 
     const navigate = useNavigate()
 
@@ -54,6 +55,26 @@ export const Login = () => {
         }
     }
 
+    /* El botón de Google nos da su token; la API lo comprueba y devuelve la misma sesión que el formulario.
+    A la página de después lleva el Wrapper de app.jsx: Mi perfil la primera vez, Inicio las siguientes */
+    const entrarConGoogle = async ( credential ) => {
+        setError('')
+
+        const options = {
+            method: 'POST',
+            headers: {
+                "Content-type" : "application/json"
+            },
+            body : JSON.stringify({ credential })
+        }
+
+        try {
+            iniciarSesion( await pedir( `${VITE_EXPRESS}/login/google`, options ) )
+        } catch (fallo) {
+            setError( fallo.message )
+        }
+    }
+
     return (
     <> 
         <main className="Login">
@@ -65,6 +86,9 @@ export const Login = () => {
                 PawCare
             </h1>
             <p className="Login-subtitulo">Bienvenido a tu comunidad PawCare</p>
+            {/* Aviso al volver aquí porque la sesión ha caducado o se ha borrado la cuenta */}
+            { aviso && !error && <p className="Login-aviso" role="status">{aviso}</p> }
+            <BotonGoogle onToken={entrarConGoogle} />
             <label className="Login-email">
                 <span>Correo electrónico</span>
                 <input type="email" name="email" placeholder="email@email.com" required />
@@ -82,7 +106,7 @@ export const Login = () => {
                     <option value="cuidador">Cuidador</option>
                   </select>
             </label>
-            { error && <p className="Login-error">{error}</p> }
+            { error && <p className="Login-error" role="alert">{error}</p> }
             <button className="Login-boton" type="submit">Iniciar sesión</button>
           </form>
         </main>

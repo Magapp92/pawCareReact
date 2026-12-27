@@ -44,7 +44,7 @@ export const useCuidadores = () => {
 
             let lista = data
 
-            if (servicio) lista = lista.filter(cuidador => cuidador.servicios[servicio])
+            if (servicio) lista = lista.filter(cuidador => cuidador.servicios?.[servicio])
             if (ubicacion) lista = lista.filter(cuidador => cuidador.ubicacion.toLowerCase().includes(ubicacion.toLowerCase()))
             if (animales && animales.length > 0) lista = lista.filter(cuidador => animales.every(animal => cuidador.animalesQueAtiende.includes(animal)))
 

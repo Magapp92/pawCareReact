@@ -46,7 +46,8 @@ const Wrapper = () => {
         if (usuario?.rol === 'cuidador' && location.pathname === '/login') {
             navigate('/panel')
         } else if (usuario && location.pathname === '/login') {
-            navigate('/')
+            /* Una cuenta recién creada con Google va antes a Mi perfil a completar sus datos */
+            navigate(usuario.nuevo ? '/perfil' : '/')
         }
     }, [usuario, location])
 

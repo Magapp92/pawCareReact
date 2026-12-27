@@ -22,6 +22,17 @@
     color: var(--color-texto-suave);
 }
 
+/* Aviso para las cuentas sin mascotas */
+.MiPerfil-aviso{
+    margin-bottom: 1.5rem;
+    background-color: var(--color-cielo);
+    padding: 1rem;
+    border-left: 4px solid var(--color-principal);
+    border-radius: var(--radio);
+
+    line-height: 1.4em;
+}
+
 /* Distribución de dos columnas */
 .MiPerfil-grid{
     display: grid;
@@ -483,6 +494,15 @@
 .Mascota-cancelar:hover{
     background-color: var(--color-rojo);
     color: var(--color-blanco);
+}
+
+/* Borrar la cuenta: separado del resto, al final de la página */
+.MiPerfil-borrar{
+    margin-top: 1.5rem;
+}
+
+.MiPerfil-borrar p{
+    line-height: 1.4em;
 }
 
 /* Para tablets pasamos la página a una sola columna */

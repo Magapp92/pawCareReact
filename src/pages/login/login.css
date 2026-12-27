@@ -143,6 +143,14 @@ con el position relative sirve de referencia para colocar la imagen de fondo det
     text-align: center;
 }
 
+/* Aviso de sesión caducada: informa, no es un error de quien entra */
+.Login-aviso{
+    text-align: center;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--color-principal-oscuro);
+}
+
 /* Para móviles reducimos el padding de la tarjeta */
 @media (max-width: 480px){
     .Login-card{
