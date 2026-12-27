@@ -22,7 +22,8 @@ export const AuthProvider = ({ children }) => {
 
     const iniciarSesion = (datos) => {
 
-        localStorage.setItem('usuario', JSON.stringify(datos))
+        /* nuevo solo sirve para la primera redirección: si lo guardáramos, la persona seguiría yendo a Mi perfil */
+        localStorage.setItem('usuario', JSON.stringify({ ...datos, nuevo: undefined }))
         /* Guardamos el token aparte para que las peticiones lo lean directamente */
         localStorage.setItem('token', datos.token)
 
