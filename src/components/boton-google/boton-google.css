@@ -1,0 +1,57 @@
+/* Colocamos en columna el botón de Google, la ayuda y el separador con el formulario */
+.BotonGoogle{
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: .75rem;
+}
+
+/* Hueco donde Google dibuja su botón. Reservamos su alto para que la tarjeta no salte al cargar;
+color-scheme evita un recuadro blanco alrededor si el sistema está en modo oscuro */
+.BotonGoogle-hueco{
+    width: 100%;
+    min-height: 44px;
+    color-scheme: light;
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+/* El iframe de Google es algo más ancho que el botón y se compensa con márgenes negativos:
+quitamos el max-width del reset, que lo cortaba por la derecha */
+.BotonGoogle-hueco iframe{
+    max-width: none;
+}
+
+.BotonGoogle-ayuda,
+.BotonGoogle-aviso{
+    text-align: center;
+    font-size: .9em;
+    line-height: 1.4em;
+    color: var(--color-texto-suave);
+}
+
+/* Texto entre dos líneas que separa el botón del formulario */
+.BotonGoogle-separador{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: .75rem;
+
+    font-size: .9em;
+    color: var(--color-texto-suave);
+}
+
+.BotonGoogle-separador::before,
+.BotonGoogle-separador::after{
+    content: "";
+    height: 1px;
+    background-color: currentColor;
+    opacity: .4;
+
+    flex: 1;
+}

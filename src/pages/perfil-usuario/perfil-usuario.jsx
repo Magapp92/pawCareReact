@@ -166,6 +166,10 @@ export const PerfilUsuario = () => {
         <main className="MiPerfil">
             <h1 className="MiPerfil-titulo">Mi perfil</h1>
             <p className="MiPerfil-subtitulo">Gestiona tu información personal, tus mascotas y tus reservas.</p>
+            {/* Sin mascotas no se puede reservar: lo decimos aquí, donde se añaden */}
+            { perfil.mascotas.length === 0 &&
+                <p className="MiPerfil-aviso">Para reservar, añade tu primera mascota. Completa también tu teléfono y tu dirección en Mis datos.</p>
+            }
             { error && <p className="AppLayout-error">{error}</p> }
             <div className="MiPerfil-grid">
                 <div className="MiPerfil-columna">
@@ -201,7 +205,9 @@ export const PerfilUsuario = () => {
                             </div>
                         </form>
                         : <div className="MiPerfil-datos">
-                                <img className="MiPerfil-avatar" src={perfil.avatarUrl} alt={perfil.nombre} />
+                                {/* Sin foto mostramos la imagen por defecto; las de Google se piden sin decir desde
+                                qué página, porque a veces las rechaza */}
+                                <img className="MiPerfil-avatar" src={perfil.avatarUrl || '/usuario-default.svg'} alt={perfil.nombre} referrerPolicy="no-referrer" />
                                 <div className="MiPerfil-textos">
                                     <p className="MiPerfil-nombre">{perfil.nombre}</p>
                                     <p>{perfil.telefono}</p>

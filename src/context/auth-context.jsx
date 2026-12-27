@@ -1,5 +1,5 @@
 
-import { createContext, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
 
 export const AuthContext = createContext()
 
@@ -17,6 +17,8 @@ const leerSesion = () => {
 export const AuthProvider = ({ children }) => {
 
     const [ usuario, setUsuario ] = useState( leerSesion )
+    /* Mensaje para el login cuando la sesión se cierra sola */
+    const [ aviso, setAviso ] = useState('')
 
     const iniciarSesion = (datos) => {
 
@@ -24,6 +26,7 @@ export const AuthProvider = ({ children }) => {
         /* Guardamos el token aparte para que las peticiones lo lean directamente */
         localStorage.setItem('token', datos.token)
 
+        setAviso('')
         setUsuario(datos)
     }
 
@@ -35,8 +38,21 @@ export const AuthProvider = ({ children }) => {
         setUsuario(null)
     }
 
+    /* pedir() avisa con este evento si la API ya no acepta el token. Al quedar sin usuario,
+    VerificacionRuta lleva al login */
+    useEffect(() => {
+        const caducar = () => {
+            cerrarSesion()
+            setAviso('Tu sesión ha caducado, vuelve a entrar')
+        }
+
+        window.addEventListener('sesion-caducada', caducar)
+
+        return () => window.removeEventListener('sesion-caducada', caducar)
+    }, [])
+
     return (
-        <AuthContext.Provider value={{ usuario, iniciarSesion, cerrarSesion }}>
+        <AuthContext.Provider value={{ usuario, aviso, iniciarSesion, cerrarSesion }}>
             {children}
         </AuthContext.Provider>
     )
