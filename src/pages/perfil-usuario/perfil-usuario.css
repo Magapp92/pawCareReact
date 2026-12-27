@@ -496,6 +496,15 @@
     color: var(--color-blanco);
 }
 
+/* Borrar la cuenta: separado del resto, al final de la página */
+.MiPerfil-borrar{
+    margin-top: 1.5rem;
+}
+
+.MiPerfil-borrar p{
+    line-height: 1.4em;
+}
+
 /* Para tablets pasamos la página a una sola columna */
 @media (max-width: 930px){
     .MiPerfil-grid{

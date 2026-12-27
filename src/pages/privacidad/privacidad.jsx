@@ -15,6 +15,14 @@ export const Privacidad = () => {
                 junto con los datos de tus mascotas y las reservas que realices. No se recogen
                 más datos que los necesarios para el funcionamiento de la aplicación.
             </p>
+            <p>
+                Si entras con Google, recibimos de tu cuenta de Google tu nombre, tu correo, tu foto
+                y un identificador que nos permite reconocerte la próxima vez. No recibimos tu contraseña.
+            </p>
+            <p>
+                Al intentar entrar guardamos también tu dirección IP, solo para limitar los intentos
+                seguidos. Ese dato caduca a los 15 minutos y se borra solo.
+            </p>
 
             <h2>Para qué los usamos</h2>
             <p>
@@ -33,6 +41,11 @@ export const Privacidad = () => {
             <p>
                 Puedes acceder, rectificar o eliminar tus datos en cualquier momento desde la
                 página Mi perfil, o escribiendo a hola@pawcare.com.
+            </p>
+            <p>
+                Si entraste con Google, en Mi perfil puedes borrar tu cuenta. Se borran tu perfil,
+                tus mascotas y todas tus reservas, con sus mensajes y opiniones, y no se puede deshacer.
+                Las cuentas con contraseña son de prueba y no se pueden borrar desde la web.
             </p>
         </main>
     )

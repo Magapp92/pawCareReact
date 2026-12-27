@@ -17,7 +17,7 @@ const leerSesion = () => {
 export const AuthProvider = ({ children }) => {
 
     const [ usuario, setUsuario ] = useState( leerSesion )
-    /* Mensaje para el login cuando la sesión se cierra sola */
+    /* Mensaje para el login cuando la sesión se cierra sin pulsar Salir */
     const [ aviso, setAviso ] = useState('')
 
     const iniciarSesion = (datos) => {
@@ -31,21 +31,19 @@ export const AuthProvider = ({ children }) => {
         setUsuario(datos)
     }
 
-    const cerrarSesion = () => {
+    const cerrarSesion = (mensaje = '') => {
 
         localStorage.removeItem('usuario')
         localStorage.removeItem('token')
         
+        setAviso(mensaje)
         setUsuario(null)
     }
 
     /* pedir() avisa con este evento si la API ya no acepta el token. Al quedar sin usuario,
     VerificacionRuta lleva al login */
     useEffect(() => {
-        const caducar = () => {
-            cerrarSesion()
-            setAviso('Tu sesión ha caducado, vuelve a entrar')
-        }
+        const caducar = () => cerrarSesion('Tu sesión ha caducado, vuelve a entrar')
 
         window.addEventListener('sesion-caducada', caducar)
 

@@ -86,7 +86,7 @@ export const Login = () => {
                 PawCare
             </h1>
             <p className="Login-subtitulo">Bienvenido a tu comunidad PawCare</p>
-            {/* Aviso al volver aquí porque la sesión ha caducado */}
+            {/* Aviso al volver aquí porque la sesión ha caducado o se ha borrado la cuenta */}
             { aviso && !error && <p className="Login-aviso" role="status">{aviso}</p> }
             <BotonGoogle onToken={entrarConGoogle} />
             <label className="Login-email">
